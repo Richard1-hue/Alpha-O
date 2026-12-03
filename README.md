@@ -1,6 +1,6 @@
 # Alpha-O
 
-Alpha-O is a browser-based AI chat app and workflow-planning workspace. The repository also contains GitHub Actions workflows, including an AI-assisted reply to newly opened issues. The browser app is static HTML, CSS, and JavaScript; its chat and some Automate features use an external Cloudflare Worker.
+Alpha-O is a browser-based AI chat app and workflow-planning workspace. The repository also contains GitHub Actions workflows, including an AI-assisted reply to newly opened issues. The browser app is static HTML, CSS, and JavaScript; its chat and some Automate features use an external Cloudflare Worker and now it is working very well.
 
 ## Project features
 
