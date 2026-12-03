@@ -93,10 +93,14 @@ To enable issue replies, add a repository Actions secret named `GEMINI_API_KEY`.
 - External Cloudflare Worker for chat, visit analytics, and optional Automate cloud storage/AI proposals
 - Browser APIs including local storage, session storage, service workers, speech recognition, and speech synthesis
 - Three.js, loaded from a CDN, for the voice-mode robot
-
 ## Current limitations
 
 - The chat/analytics backend and Automate's cloud API are hosted separately and are not included here.
 - Automate's workflow test engine is simulation-only; it is not a production automation service.
 - Real integrations, scheduled/background triggers, and permission enforcement are not implemented in the browser app.
 - `manifest.webmanifest` is referenced but absent from the repository.
+
+
+# New features:
+-[X]icon
+-[x]richard
