@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Zombie</title>
+<style>
+  :root{
+    --bg:#05070A; --text:#ECE9E2; --muted:#9AA4B2; --accent:#3BA7FF;
+    --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font-family:var(--mono)}
+  #app{position:fixed;inset:0}
+  #frame{position:absolute;inset:0;width:100%;height:100%;border:0;background:var(--bg);opacity:0;transition:opacity .6s ease}
+  #frame.ready{opacity:1}
+
+  /* loading + error overlay */
+  #veil{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;
+        background:var(--bg);transition:opacity .6s ease,visibility .6s;text-align:center;padding:24px}
+  #veil.gone{opacity:0;visibility:hidden;pointer-events:none}
+  .ring{width:46px;height:46px;border-radius:50%;border:3px solid rgba(59,167,255,.18);border-top-color:var(--accent);animation:spin 1s linear infinite}
+  #msg{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);max-width:34ch;line-height:1.7}
+  #retry{display:none;font:inherit;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--text);background:transparent;
+         border:1px solid var(--accent);border-radius:6px;padding:12px 22px;min-height:44px;cursor:pointer}
+  #retry:hover{background:rgba(59,167,255,.12)}
+  #retry:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+  #veil.error .ring{display:none}
+  #veil.error #retry{display:inline-block}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @media(prefers-reduced-motion:reduce){.ring{animation:none}#frame,#veil{transition:none}}
+</style>
+</head>
+<body>
+<main id="app">
+  <iframe id="frame" title="Zombie" allow="fullscreen; autoplay; clipboard-write" allowfullscreen
+          referrerpolicy="no-referrer"
+          sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-pointer-lock allow-downloads"></iframe>
+  <div id="veil" role="status" aria-live="polite">
+    <div class="ring" aria-hidden="true"></div>
+    <div id="msg">Loading</div>
+    <button id="retry" type="button">Try again</button>
+  </div>
+</main>
+
+<script>
+(function(){
+  /* ------------------------------------------------------------------
+     CONFIG: the one line to change.
+     This is the address of the Cloudflare Worker (worker.js) that reads the
+     private repo with a secret token and serves it. The token never appears
+     in this file, so this repo can stay public with just this one file.
+     ------------------------------------------------------------------ */
+  var FRAME_URL = "https://alpha-o.YOUR-SUBDOMAIN.workers.dev/";
+  var TIMEOUT_MS = 15000;
+
+  var frame = document.getElementById("frame"),
+      veil  = document.getElementById("veil"),
+      msg   = document.getElementById("msg"),
+      retry = document.getElementById("retry"),
+      timer = 0, loaded = false;
+
+  function ok(){
+    loaded = true; clearTimeout(timer);
+    frame.classList.add("ready");
+    veil.classList.add("gone");
+  }
+  function fail(){
+    if (loaded) return;
+    veil.classList.add("error");
+    msg.textContent = "Could not load the project. Check your connection and try again.";
+  }
+  function load(){
+    loaded = false;
+    veil.classList.remove("gone","error");
+    frame.classList.remove("ready");
+    msg.textContent = "Loading";
+    clearTimeout(timer);
+    timer = setTimeout(fail, TIMEOUT_MS);
+    frame.src = FRAME_URL;
+  }
+
+  frame.addEventListener("load", ok);
+  retry.addEventListener("click", load);
+  load();
+})();
+</script>
+</body>
+</html>
